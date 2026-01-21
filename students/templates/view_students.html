@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Students - Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/view_students.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <div class="logo-container">
+                <img src="{% static 'images/SMS.LOGO.jpg' %}"  alt="Logo" class="logo-img">
+                <div class="logo">Student Management System</div>
+            </div>
+            <div class="user-info">
+                <div>
+                    <h4>{{ user.username }}</h4>
+                    <p>Administrator</p>
+                </div>
+                <a href="{% url 'logout' %}" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+        
+        <div class="sidebar">
+            
+                <a href="{% url 'dashboard' %}">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="{% url 'add_student' %}">
+                    <i class="fas fa-user-plus"></i> Add Student
+                </a>
+                <a href="{% url 'view_students' %}" class="active">
+                    <i class="fas fa-users"></i> View All Students
+                </a>
+                <a href="#">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a>
+                <a href="#">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+           
+        </div>
+        
+        <main class="main-content">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="table-container">
+                <div class="table-header">
+                    <h1><i class="fas fa-users"></i> All Students ({{ students|length }})</h1>
+                    <a href="{% url 'add_student' %}" class="btn-add">
+                        <i class="fas fa-plus"></i> Add New Student
+                    </a>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Search students by name, email, or course...">
+                    <button class="btn-search">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                
+                {% if students %}
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Enrollment Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>
+                                <strong>{{ student.full_name }}</strong><br>
+                                <small>DOB: {{ student.date_of_birth }}</small>
+                            </td>
+                            <td>{{ student.email }}</td>
+                            <td>{{ student.phone }}</td>
+                            <td>{{ student.get_course_display }}</td>
+                            <td>
+                                <span class="status-badge status-{{ student.status }}">
+                                    {{ student.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ student.enrollment_date }}</td>
+                            <td class="action-buttons">
+                                <a href="#" class="btn-action btn-view">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <a href="{% url 'edit_student' student.id %}" class="btn-action btn-edit">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="{% url 'delete_student' student.id %}" class="btn-action btn-delete">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>No Students Found</h3>
+                    <p>You haven't added any students yet. Start by adding your first student.</p>
+                    <a href="{% url 'add_student' %}" class="btn-add">
+                        <i class="fas fa-plus"></i> Add Student
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Simple search functionality
+        const searchInput = document.querySelector('.search-input');
+        const tableRows = document.querySelectorAll('.student-table tbody tr');
+        
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

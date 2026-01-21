@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student - Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+     <link rel="stylesheet" href="{% static 'css/edit_student.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <div class="logo-container">
+                <img src="{% static 'images/SMS.LOGO.jpg' %}" alt="Logo" class="logo-img">
+                <div class="logo">Student Management System</div>
+            </div>
+            <div class="user-info">
+                <div>
+                    <h4>{{ user.username }}</h4>
+                    <p>Administrator</p>
+                </div>
+                <a href="{% url 'logout' %}" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+        
+        <div class="sidebar">
+            
+                <a href="{% url 'dashboard' %}">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="{% url 'add_student' %}">
+                    <i class="fas fa-user-plus"></i> Add Student
+                </a>
+                <a href="{% url 'view_students' %}">
+                    <i class="fas fa-users"></i> View All Students
+                </a>
+                <a href="#">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a>
+                <a href="#">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+           
+        </div>
+        
+        <main class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1><i class="fas fa-edit"></i> Edit Student</h1>
+                    <div class="student-info">
+                        Editing: <strong>{{ student.full_name }}</strong> | Created: {{ student.created_at|date:"M d, Y" }}
+                    </div>
+                </div>
+                
+                <form method="POST" action="{% url 'edit_student' student.id %}">
+                    {% csrf_token %}
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="id_first_name"><i class="fas fa-user"></i> First Name</label>
+                            {{ form.first_name }}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id_last_name"><i class="fas fa-user"></i> Last Name</label>
+                            {{ form.last_name }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="id_email"><i class="fas fa-envelope"></i> Email Address</label>
+                            {{ form.email }}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id_phone"><i class="fas fa-phone"></i> Phone Number</label>
+                            {{ form.phone }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_address"><i class="fas fa-map-marker-alt"></i> Address</label>
+                        {{ form.address }}
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="id_date_of_birth"><i class="fas fa-calendar"></i> Date of Birth</label>
+                            {{ form.date_of_birth }}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id_enrollment_date"><i class="fas fa-calendar-check"></i> Enrollment Date</label>
+                            {{ form.enrollment_date }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="id_course"><i class="fas fa-graduation-cap"></i> Course</label>
+                            {{ form.course }}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id_status"><i class="fas fa-circle"></i> Status</label>
+                            {{ form.status }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="{% url 'view_students' %}" class="btn-cancel">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i> Update Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.classList.add('form-control');
+        });
+    </script>
+</body>
+</html>

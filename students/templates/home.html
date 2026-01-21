@@ -1,0 +1,242 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo-container">
+        <img src="{% static 'images/SMS.LOGO.jpg' %}" alt="Student Management System Logo" class="logo-img">
+        <div class="logo">Student Management System</div>
+    </div>
+    <nav>
+        <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+        <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+        <a href="#features"><i class="fas fa-star"></i> Features</a>
+        <a href="#how-it-works"><i class="fas fa-cogs"></i> How It Works</a>
+        <a href="{% url 'login' %}" class="btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="{% url 'register' %}" class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to the Student Management System</h1>
+        <p>Manage student records, courses, and academic information efficiently with our comprehensive platform designed for modern educational institutions.</p>
+        <div class="hero-buttons">
+            <a href="{% url 'register' %}" class="btn btn-primary"><i class="fas fa-user-plus"></i> Get Started</a>
+            <a href="{% url 'login' %}" class="btn btn-secondary"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{% static 'images/DM.jpg' %}" alt="Students studying together">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <h2><i class="fas fa-info-circle"></i> About the System</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <p>
+                Our Student Management System is a comprehensive platform designed to streamline academic administration and enhance the educational experience for both students and administrators.
+            </p>
+            <p>
+                With intuitive interfaces and powerful tools, institutions can efficiently manage student records, course registrations, grades, and academic progress tracking.
+            </p>
+            <div class="stats">
+                <div class="stat">
+                    <h3>500+</h3>
+                    <p>Institutions</p>
+                </div>
+                <div class="stat">
+                    <h3>50,000+</h3>
+                    <p>Students</p>
+                </div>
+                <div class="stat">
+                    <h3>99.9%</h3>
+                    <p>Uptime</p>
+                </div>
+            </div>
+        </div>
+        <div class="about-image">
+            <img src="{% static 'images/SD.STUDY.jpg' %}" alt="Students in a classroom">
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section light" id="features">
+    <h2><i class="fas fa-star"></i> System Features</h2>
+    <p class="section-subtitle">Designed to meet the needs of modern educational institutions</p>
+    
+    <div class="features">
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h3>Student Features</h3>
+            <img src="{% static 'images/DM.jpg' %}" alt="Student using laptop" class="feature-img">
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Register & Manage Profile</li>
+                <li><i class="fas fa-check-circle"></i> Secure Login Authentication</li>
+                <li><i class="fas fa-check-circle"></i> View Courses & Results</li>
+                <li><i class="fas fa-check-circle"></i> Course Registration</li>
+                <li><i class="fas fa-check-circle"></i> Academic Progress Tracking</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h3>Admin Features</h3>
+            <img src="{% static 'images/A.D.jpg' %}" alt="Admin managing data" class="feature-img">
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Add New Students</li>
+                <li><i class="fas fa-check-circle"></i> Edit Student Records</li>
+                <li><i class="fas fa-check-circle"></i> Delete Student Records</li>
+                <li><i class="fas fa-check-circle"></i> View All Students</li>
+                <li><i class="fas fa-check-circle"></i> Generate Reports & Analytics</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <h3>Management Tools</h3>
+            <img src="{% static 'images/B.G.jpg' %}"alt="Data analytics dashboard" class="feature-img">
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Course Management</li>
+                <li><i class="fas fa-check-circle"></i> Gradebook System</li>
+                <li><i class="fas fa-check-circle"></i> Attendance Tracking</li>
+                <li><i class="fas fa-check-circle"></i> Notification System</li>
+                <li><i class="fas fa-check-circle"></i> Data Export/Import</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+    <h2><i class="fas fa-cogs"></i> How It Works</h2>
+    <p class="section-subtitle">Get started in just a few simple steps</p>
+    
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-icon">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <h3>Register Account</h3>
+            <p>Create your account as a student or administrator</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-icon">
+                <i class="fas fa-sign-in-alt"></i>
+            </div>
+            <h3>Login Securely</h3>
+            <p>Access your personalized dashboard with secure login</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-icon">
+                <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h3>Access Dashboard</h3>
+            <p>View and manage information from your dashboard</p>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+            <h3>Manage Data</h3>
+            <p>Perform CRUD operations and manage academic records</p>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section light">
+    <h2><i class="fas fa-comments"></i> What Our Users Say</h2>
+    <div class="testimonials">
+        <div class="testimonial">
+            <img src="{% static 'images/A.P.jpg' %}" alt="User testimonial">
+            <p>"This system has transformed how we manage student data. It's intuitive and saves us hours every week!"</p>
+            <h4>Sarah Johnson</h4>
+            <p class="role">School Administrator</p>
+        </div>
+        <div class="testimonial">
+            <img src="{% static 'images/S.p.jpg' %}" alt="User testimonial">
+            <p>"As a student, I love being able to track my progress and register for courses all in one place."</p>
+            <h4>Michael Chen</h4>
+            <p class="role">Computer Science Student</p>
+        </div>
+        <div class="testimonial">
+            <img src="{% static 'images/B.P.jpg' %}"alt="User testimonial">
+            <p>"The reporting features are excellent. I can generate insightful reports with just a few clicks."</p>
+            <h4>Dr. Elena Rodriguez</h4>
+            <p class="role">Department Head</p>
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+    <div class="cta-content">
+        <h2>Ready to Get Started?</h2>
+        <p>Join thousands of educational institutions already using our Student Management System.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'register' %}" class="btn btn-primary btn-large"><i class="fas fa-user-plus"></i> Register Now</a>
+            <a href="{% url 'login' %}" class="btn btn-secondary btn-large"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">
+            <img src="{% static 'images/SMS.LOGO.jpg' %}"alt="Student Management System Logo">
+            <h3>Student Management System</h3>
+            <p>Streamlining education administration since 2023</p>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p><i class="fas fa-envelope"></i> info@studentmanagementsystem.edu</p>
+            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Campus City</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Student Management System | All Rights Reserved</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
